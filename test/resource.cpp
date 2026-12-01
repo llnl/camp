@@ -1558,7 +1558,8 @@ TEST(CampEvent, Check)
   test_event_check<Hip>();
 #endif
 #ifdef CAMP_HAVE_OMP_OFFLOAD
-  test_event_check<Omp>();
+  // OpenMP Target resource does not support non-blocking check() queries.
+  //test_event_check<Omp>();
 #endif
 #ifdef CAMP_HAVE_SYCL
   test_event_check<Sycl>();
