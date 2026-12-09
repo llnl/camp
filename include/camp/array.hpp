@@ -453,7 +453,7 @@ CAMP_HOST_DEVICE inline constexpr array<std::remove_cv_t<T>, N> to_array(
 /// TODO: Find a way to make sure all U's are the same:
 ///       https://github.com/llvm/llvm-project/blob/main/libcxx/include/array#L383
 template <class T, class... U>
-CAMP_HOST_DEVICE array(T, U...) -> array<T, 1 + sizeof...(U)>;
+CAMP_DEDUCTION_GUIDE_HD array(T, U...) -> array<T, 1 + sizeof...(U)>;
 #endif
 }  // namespace camp
 
