@@ -100,6 +100,17 @@ namespace camp
 #define CAMP_SUPPRESS_HD_WARN
 #endif
 
+// Targeting CUDA/HIP with clang >= 22.1 creates a warning on
+// __host__ __device__ deduction guides and will be rejected in
+// future versions. This is a macro to preserve the build for 
+// earlier clang versions. 
+#if defined(__clang__) && !defined(__NVCC__) \
+    && (__clang_major__ > 22 || (__clang_major__ == 22 && __clang_minor__ >= 1))
+#define CAMP_DEDUCTION_GUIDE_HD
+#else
+#define CAMP_DEDUCTION_GUIDE_HD CAMP_HOST_DEVICE
+#endif
+
 #if defined(CAMP_ENABLE_OPENMP) && defined(_OPENMP)
 #define CAMP_HAVE_OPENMP 1
 #endif
